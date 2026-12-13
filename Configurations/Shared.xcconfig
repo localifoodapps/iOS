@@ -1,0 +1,12 @@
+// Shared settings for every environment and build type of the LocaliFood app target.
+// Mirrors the Android defaultConfig (applicationId com.app.localifood).
+
+BASE_BUNDLE_IDENTIFIER = com.app.localifood
+PRODUCT_BUNDLE_IDENTIFIER = $(BASE_BUNDLE_IDENTIFIER)$(ENVIRONMENT_BUNDLE_ID_SUFFIX)$(BUILD_TYPE_BUNDLE_ID_SUFFIX)
+
+// Name shown under the app icon (Android: app_name).
+APP_DISPLAY_NAME = localifood
+INFOPLIST_KEY_CFBundleDisplayName = $(APP_DISPLAY_NAME)
+
+// Custom keys (BASE_URL, APP_ENVIRONMENT) are merged into the generated Info.plist.
+INFOPLIST_FILE = Configurations/Info.plist

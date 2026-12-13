@@ -1,0 +1,5 @@
+// LocaliFood app target: UAT environment, Debug build.
+
+#include "Shared.xcconfig"
+#include "Environments/UAT.xcconfig"
+#include "BuildTypes/Debug.xcconfig"
