@@ -1,0 +1,3 @@
+// Release build type (Android buildType "release").
+
+BUILD_TYPE_BUNDLE_ID_SUFFIX =
