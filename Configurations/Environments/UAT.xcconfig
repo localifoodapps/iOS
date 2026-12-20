@@ -3,7 +3,10 @@
 APP_ENVIRONMENT = UAT
 ENVIRONMENT_BUNDLE_ID_SUFFIX = .uat
 
+// Supabase project (same values as the Android "uat" flavor).
 // "//" starts a comment in xcconfig files, so "$()" is used to break it up.
-BASE_URL = https:/$()/uat.example.com/
+SUPABASE_URL = https:/$()/dhzscpbjhmwostkcacim.supabase.co/
+// Publishable key: designed to ship inside the app (not a secret).
+SUPABASE_PUBLISHABLE_KEY = sb_publishable_5CFesB7fchL1oyYboeGCtQ_AxfsABEw
 
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) UAT
