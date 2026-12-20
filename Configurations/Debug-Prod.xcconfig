@@ -1,0 +1,5 @@
+// LocaliFood app target: Prod environment, Debug build.
+
+#include "Shared.xcconfig"
+#include "Environments/Prod.xcconfig"
+#include "BuildTypes/Debug.xcconfig"

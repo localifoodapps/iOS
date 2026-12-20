@@ -1,0 +1,9 @@
+// Production environment (Android flavor "prod").
+
+APP_ENVIRONMENT = PROD
+ENVIRONMENT_BUNDLE_ID_SUFFIX =
+
+// "//" starts a comment in xcconfig files, so "$()" is used to break it up.
+BASE_URL = https:/$()/api.example.com/
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) PROD

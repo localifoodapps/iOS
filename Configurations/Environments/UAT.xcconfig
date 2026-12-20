@@ -1,0 +1,9 @@
+// UAT environment (Android flavor "uat").
+
+APP_ENVIRONMENT = UAT
+ENVIRONMENT_BUNDLE_ID_SUFFIX = .uat
+
+// "//" starts a comment in xcconfig files, so "$()" is used to break it up.
+BASE_URL = https:/$()/uat.example.com/
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) UAT
