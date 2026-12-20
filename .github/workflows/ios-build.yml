@@ -1,0 +1,49 @@
+# Builds the app and runs the unit tests on every pull request to main.
+# The result shows as a check on the PR ("iOS build / build-and-test").
+
+name: iOS build
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A new push to the same PR stops the run that is still going (saves macOS minutes).
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      SCHEME: LocaliFood UAT
+      DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      # No signing: CI only checks that the code compiles and the tests pass.
+      - name: Build and run unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project LocaliFood.xcodeproj \
+            -scheme "$SCHEME" \
+            -destination "$DESTINATION" \
+            -only-testing:LocaliFoodTests \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild.log
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log

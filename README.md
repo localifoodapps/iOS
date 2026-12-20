@@ -28,3 +28,7 @@ Settings live in `Configurations/`:
 UAT and Prod currently point to the same Supabase project, as on Android. The publishable key is meant to ship in the app; never put a `service_role` / secret key here.
 
 In xcconfig files `//` starts a comment, so URLs are written as `https:/$()/host/`.
+
+## CI
+
+`.github/workflows/ios-build.yml` runs on every pull request to `main` (GitHub Actions, `macos-26` runner, default Xcode): it builds the `LocaliFood UAT` scheme for the iPhone 17 simulator and runs the unit tests (`LocaliFoodTests`), without code signing. UI tests are not run in CI to save macOS minutes. It can also be started by hand from the Actions tab (Run workflow).
