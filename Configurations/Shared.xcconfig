@@ -8,5 +8,5 @@ PRODUCT_BUNDLE_IDENTIFIER = $(BASE_BUNDLE_IDENTIFIER)$(ENVIRONMENT_BUNDLE_ID_SUF
 APP_DISPLAY_NAME = localifood
 INFOPLIST_KEY_CFBundleDisplayName = $(APP_DISPLAY_NAME)
 
-// Custom keys (BASE_URL, APP_ENVIRONMENT) are merged into the generated Info.plist.
+// Custom keys (APP_ENVIRONMENT, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) are merged into the generated Info.plist.
 INFOPLIST_FILE = Configurations/Info.plist
