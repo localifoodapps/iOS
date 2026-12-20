@@ -8,5 +8,13 @@
 	<string>$(SUPABASE_PUBLISHABLE_KEY)</string>
 	<key>SUPABASE_URL</key>
 	<string>$(SUPABASE_URL)</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>NotoSerif-Light.ttf</string>
+		<string>NotoSerif-Regular.ttf</string>
+		<string>NotoSerif-Medium.ttf</string>
+		<string>NotoSerif-SemiBold.ttf</string>
+		<string>NotoSerif-Bold.ttf</string>
+	</array>
 </dict>
 </plist>
